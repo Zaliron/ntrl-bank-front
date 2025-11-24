@@ -1,0 +1,845 @@
+/* Сброс и базовое */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: radial-gradient(circle at 0 0, #19161a 0, #050509 45%, #020308 100%);
+  color: #f5f5f7;
+  min-height: 100vh;
+}
+
+/* Общий контейнер */
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  padding-bottom: 96px; /* место под фиксированный низ */
+}
+
+/* Верхняя панель */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-radius: 18px;
+  background: rgba(7, 7, 16, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(18px);
+  margin-bottom: 16px;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  background: #ffd600;
+  box-shadow: 0 0 18px rgba(255, 214, 0, 0.5);
+}
+
+.logo-text {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.topbar-center {
+  display: none;
+}
+
+.topbar-title {
+  font-size: 14px;
+  color: #9a9ab5;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.top-btn {
+  border-radius: 999px;
+  border: none;
+  padding: 6px 12px;
+  font-size: 13px;
+  background: #151626;
+  color: #e0e0f0;
+  cursor: pointer;
+}
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #111320;
+}
+
+.user-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #25273d, #050509);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.user-name {
+  font-size: 13px;
+}
+
+/* Макет: сайдбар + контент */
+.layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+/* Сайдбар */
+.sidebar {
+  background: rgba(7, 7, 16, 0.96);
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 16px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: sticky;
+  top: 88px;
+}
+
+.side-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.side-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #c3c3d5;
+  border: none;
+  background: transparent;
+  text-align: left;
+  transition: background 0.18s ease-out, color 0.18s ease-out, transform 0.12s ease-out;
+}
+
+.side-item:hover {
+  background: #151626;
+}
+
+.side-item.is-active {
+  background: linear-gradient(90deg, rgba(255, 214, 0, 0.16), transparent);
+  color: #ffffff;
+  transform: translateX(2px);
+}
+
+/* Иконки навигации (сайдбар) */
+.nav-icon {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 20%, #30324a, #10111d);
+  display: inline-block;
+}
+
+.nav-icon::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Дом */
+.nav-icon-home::before {
+  transform: rotate(0deg);
+}
+
+/* Платежи — стрелки */
+.nav-icon-payments::before {
+  border-radius: 2px;
+  background: linear-gradient(135deg, #ffd600, #ffb000);
+  clip-path: polygon(0 35%, 65% 35%, 65% 10%, 100% 50%, 65% 90%, 65% 65%, 0 65%);
+}
+
+/* Карты — карта */
+.nav-icon-cards::before {
+  border-radius: 3px;
+  background: linear-gradient(135deg, #4c8dff, #1e2442);
+}
+
+/* Еще — три точки */
+.nav-icon-more::before {
+  inset: 8px;
+  background: none;
+  box-shadow:
+    0 0 0 0 rgba(0,0,0,0),
+    -4px 0 0 0 rgba(255,255,255,0.4),
+    0 0 0 0 rgba(0,0,0,0),
+    4px 0 0 0 rgba(255,255,255,0.4);
+}
+
+/* Подвал сайдбара */
+.side-footer {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.side-balance-label {
+  font-size: 11px;
+  color: #8b8ba0;
+}
+
+.side-balance-value {
+  display: block;
+  margin-top: 2px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.side-cta {
+  margin-top: 10px;
+  width: 100%;
+  border-radius: 999px;
+  border: none;
+  padding: 8px 0;
+  font-size: 13px;
+  font-weight: 500;
+  background: linear-gradient(135deg, #ffd600, #ffb000);
+  color: #121212;
+  cursor: pointer;
+}
+
+/* Контент */
+.content {
+  background: rgba(7, 7, 16, 0.96);
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 18px 18px 90px; /* место под нижнее меню */
+  min-height: 400px;
+}
+
+/* Панели разделов */
+.panel {
+  display: none;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 0.25s ease-out, transform 0.25s ease-out;
+}
+
+.panel-active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+
+/* Гриды */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.grid-1 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+/* Карточки */
+.card {
+  background: #111320;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  padding: 14px 14px 16px;
+  transform: translateY(0);
+  transition: transform 0.18s ease-out, box-shadow 0.18s ease-out, border-color 0.18s ease-out;
+
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.card-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.card-title {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.card-sub {
+  font-size: 12px;
+  color: #8b8ba0;
+  margin-top: 4px;
+}
+
+.card-amount {
+  margin-top: 10px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.card-text {
+  font-size: 13px;
+  margin-top: 8px;
+  color: #ccccdd;
+}
+
+/* Теги и бейджи */
+.tag {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.tag-green {
+  background: rgba(0, 197, 107, 0.15);
+  color: #44e19c;
+}
+
+.badge {
+  min-width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #2a2b45;
+}
+
+/* Баланс + глаз */
+.balance-row {
+  margin-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.eye-btn {
+  border: none;
+  background: #151626;
+  border-radius: 999px;
+  padding: 6px;
+  cursor: pointer;
+}
+
+.eye-icon,
+.eye-btn.eye-closed .eye-icon {
+  display: block;
+  width: 18px;
+  height: 12px;
+  border-radius: 999px;
+  border: 2px solid #8b8ba0;
+  position: relative;
+}
+
+.eye-btn.eye-closed .eye-icon::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: 50%;
+  height: 2px;
+  background: #ff5c5c;
+  transform: rotate(-20deg);
+}
+
+/* Основная карта */
+.card-balance .card-virtual {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: radial-gradient(circle at 0 0, #ffd600, #ff7a3d);
+  color: #181818;
+  position: relative;
+  overflow: hidden;
+}
+
+.virtual-chip {
+  width: 32px;
+  height: 22px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #f5f5f5, #bcbcbc);
+  margin-bottom: 12px;
+}
+
+.virtual-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.virtual-number {
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+/* Мини-карта */
+.virtual-card-mini {
+  margin-top: 12px;
+  height: 70px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #ffd600, #ff7a3d);
+}
+
+/* Прогресс и легенда */
+.progress-row {
+  margin-top: 12px;
+}
+
+.progress-bar {
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #1b1c31;
+  display: flex;
+}
+
+.progress-fill {
+  height: 100%;
+}
+
+.progress-fill.food {
+  width: 40%;
+  background: #ffd600;
+}
+.progress-fill.travel {
+  width: 30%;
+  background: #4c8dff;
+}
+.progress-fill.subs {
+  width: 30%;
+  background: #ff7a3d;
+}
+
+.progress-legend {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 11px;
+  color: #9999b0;
+}
+
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  margin-right: 4px;
+}
+
+.dot.food { background: #ffd600; }
+.dot.travel { background: #4c8dff; }
+.dot.subs { background: #ff7a3d; }
+
+/* Кнопки-чипсы */
+.chips {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  border-radius: 999px;
+  border: none;
+  padding: 6px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  background: #1d1f36;
+  color: #e0e0f5;
+  transition: background 0.16s ease-out, color 0.16s ease-out, transform 0.16s ease-out;
+}
+
+.chip:hover,
+.chip-small:hover {
+  transform: translateY(-1px);
+  background: #26294a;
+}
+
+.chip-outline {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.chip-small {
+  padding: 4px 10px;
+  font-size: 11px;
+}
+
+.chip-small.is-active {
+  background: #ffd600;
+  color: #121212;
+}
+
+/* Быстрые действия */
+.card-shortcuts .shortcut-grid,
+.card .shortcut-grid {
+  margin-top: 10px;
+}
+
+.shortcut-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.shortcut {
+  border-radius: 14px;
+  border: none;
+  padding: 8px;
+  background: #151626;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+  font-size: 11px;
+  color: #e0e0f5;
+  cursor: pointer;
+  transition: transform 0.16s ease-out, background 0.16s ease-out, box-shadow 0.16s ease-out;
+}
+
+.shortcut:hover {
+  transform: translateY(-1px);
+  background: #1b1d33;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+}
+
+.shortcut-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 20%, #4c8dff, #111320);
+}
+
+/* Операции */
+.card-list {
+  grid-column: 1 / -1;
+}
+
+.tx-list {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+}
+
+.tx-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.tx-row:last-child {
+  border-bottom: none;
+}
+
+.tx-title {
+  font-size: 13px;
+}
+
+.tx-sub {
+  font-size: 11px;
+  color: #8b8ba0;
+}
+
+.tx-amount {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tx-amount.minus { color: #ff5c5c; }
+.tx-amount.plus { color: #44e19c; }
+
+/* Платежи */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.link-btn {
+  border: none;
+  background: transparent;
+  color: #4c8dff;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.favorite-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.favorite-pill {
+  border-radius: 999px;
+  border: none;
+  padding: 6px 12px;
+  font-size: 12px;
+  background: #151626;
+  color: #e0e0f0;
+  cursor: pointer;
+}
+
+.field {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.field label {
+  color: #9a9ab5;
+}
+
+.field input {
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 8px 10px;
+  background: #050509;
+  color: #ffffff;
+  outline: none;
+}
+
+.primary-btn {
+  margin-top: 10px;
+  width: 100%;
+  border-radius: 999px;
+  border: none;
+  padding: 8px 0;
+  font-size: 13px;
+  font-weight: 500;
+  background: linear-gradient(135deg, #ffd600, #ffb000);
+  color: #121212;
+  cursor: pointer;
+  transition: transform 0.14s ease-out, box-shadow 0.14s ease-out, filter 0.14s ease-out;
+}
+
+.primary-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(255, 214, 0, 0.35);
+  filter: brightness(1.02);
+}
+
+.primary-btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* Еще / настройки */
+.settings-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.settings-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.settings-row:last-child {
+  border-bottom: none;
+}
+
+.settings-title {
+  font-size: 14px;
+}
+
+.settings-sub {
+  font-size: 11px;
+  color: #8b8ba0;
+}
+
+.chevron {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Нижнее меню — всегда на экране */
+.bottom-nav {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 12px;
+  width: calc(100% - 32px);
+  max-width: 1200px;
+  z-index: 50;
+
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-radius: 16px;
+  background: rgba(7, 7, 16, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.bottom-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 10px;
+  color: #9a9ab5;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  transition: color 0.18s ease-out, transform 0.12s ease-out;
+}
+
+.bottom-item.is-active {
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Иконки нижнего меню */
+.bottom-icon {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border-radius: 8px;
+  background: #151626;
+  display: inline-block;
+  transition: box-shadow 0.18s ease-out, background 0.18s ease-out;
+}
+
+.bottom-item.is-active .bottom-icon {
+  box-shadow: 0 0 18px rgba(255, 214, 0, 0.25);
+}
+
+.bottom-icon::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.bottom-icon-home::before {
+  background: linear-gradient(135deg, #ffd600, #ffb000);
+}
+
+.bottom-icon-payments::before {
+  background: linear-gradient(135deg, #4c8dff, #1e2442);
+}
+
+.bottom-icon-cards::before {
+  background: linear-gradient(135deg, #ff7a3d, #ffd600);
+}
+
+.bottom-icon-more::before {
+  inset: 6px;
+  background: none;
+  box-shadow:
+    -3px 0 0 0 rgba(255,255,255,0.4),
+    0 0 0 0 rgba(0,0,0,0),
+    3px 0 0 0 rgba(255,255,255,0.4);
+}
+
+/* Адаптив */
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .content {
+    padding: 14px 12px 90px;
+    transition: box-shadow 0.25s ease-out, border-color 0.25s ease-out, background 0.25s ease-out;
+  }
+  .content.tab-change {
+    box-shadow: 0 0 30px rgba(255, 214, 0, 0.18);
+    border-color: rgba(255, 214, 0, 0.4);
+  }
+
+  .grid,
+  .grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    padding-inline: 12px;
+  }
+
+  .topbar-right .top-btn {
+    display: none;
+  }
+
+  .app {
+    padding: 8px;
+    padding-bottom: 88px;
+  }
+}
+
+@media (min-width: 901px) {
+  .topbar-center {
+    display: block;
+  }
+}

@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CnTRL Bank — Онлайн-банк</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app">
+
+  <!-- Верхняя панель -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="logo-dot"></div>
+      <span class="logo-text">CnTRL</span>
+    </div>
+    <div class="topbar-center">
+      <span class="topbar-title">CnTRL Bank</span>
+    </div>
+    <div class="topbar-right">
+      <button class="top-btn">Поддержка</button>
+      <div class="user-chip">
+        <span class="user-avatar">Г</span>
+        <span class="user-name">Глеб</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Сайдбар (планшет / десктоп) -->
+    <aside class="sidebar">
+      <nav class="side-nav">
+        <button class="side-item is-active" data-tab="home">
+          <span class="nav-icon nav-icon-home"></span>
+          <span>Главная</span>
+        </button>
+        <button class="side-item" data-tab="payments">
+          <span class="nav-icon nav-icon-payments"></span>
+          <span>Платежи</span>
+        </button>
+        <button class="side-item" data-tab="cards">
+          <span class="nav-icon nav-icon-cards"></span>
+          <span>Карты и счета</span>
+        </button>
+        <button class="side-item" data-tab="more">
+          <span class="nav-icon nav-icon-more"></span>
+          <span>Еще</span>
+        </button>
+      </nav>
+
+      <div class="side-footer">
+        <div class="side-balance">
+          <span class="side-balance-label">Всего средств</span>
+          <span class="side-balance-value" data-role="total-balance">46 128 ₽</span>
+        </div>
+        <button class="side-cta">Открыть вклад</button>
+      </div>
+    </aside>
+
+    <!-- Основной контент -->
+    <main class="content">
+      <!-- Главная -->
+      <section class="panel panel-home panel-active" data-panel="home">
+        <div class="grid">
+          <article class="card card-balance">
+            <div class="card-header">
+              <span class="card-title">Основной счёт</span>
+              <span class="tag tag-green">Активен</span>
+            </div>
+
+            <div class="balance-row">
+              <div>
+                <div class="card-amount" data-role="main-balance">0,64 ₽</div>
+                <div class="card-sub">CnTRL Black • ₽</div>
+              </div>
+              <button class="eye-btn" type="button" data-action="toggle-balance" aria-label="Скрыть/показать баланс">
+                <span class="eye-icon"></span>
+              </button>
+            </div>
+
+            <div class="card-virtual">
+              <div class="virtual-chip"></div>
+              <div class="virtual-row">
+                <span class="virtual-bank">CnTRL Bank</span>
+                <span class="virtual-system">MIR</span>
+              </div>
+              <div class="virtual-number">5226 •••• •••• 4012</div>
+            </div>
+          </article>
+
+          <article class="card card-analytics">
+            <div class="card-header">
+              <span class="card-title" data-role="analytics-title">Статистика за ноябрь</span>
+              <span class="card-sub" data-role="analytics-sub">Траты 44 618 ₽</span>
+            </div>
+            <div class="progress-row">
+              <div class="progress-bar">
+                <div class="progress-fill food"></div>
+                <div class="progress-fill travel"></div>
+                <div class="progress-fill subs"></div>
+              </div>
+              <div class="progress-legend">
+                <span><span class="dot food"></span>Еда</span>
+                <span><span class="dot travel"></span>Путешествия</span>
+                <span><span class="dot subs"></span>Подписки</span>
+              </div>
+            </div>
+            <div class="analytics-controls">
+              <button class="chip chip-small is-active" data-action="change-period" data-period="month">Месяц</button>
+              <button class="chip chip-small" data-action="change-period" data-period="year">Год</button>
+            </div>
+          </article>
+
+          <article class="card card-cashback">
+            <div class="card-header">
+              <span class="card-title">Кэшбэк и бонусы</span>
+              <span class="badge">1</span>
+            </div>
+            <p class="card-text">До 50% кэшбэка на маркетплейсах на этой неделе.</p>
+            <div class="chips">
+              <button class="chip">Подключить категории</button>
+              <button class="chip chip-outline">История бонусов</button>
+            </div>
+          </article>
+
+          <article class="card card-shortcuts">
+            <div class="card-header">
+              <span class="card-title">Быстрые действия</span>
+            </div>
+            <div class="shortcut-grid">
+              <button class="shortcut">
+                <span class="shortcut-icon"></span>
+                <span>Перевод по телефону</span>
+              </button>
+              <button class="shortcut">
+                <span class="shortcut-icon"></span>
+                <span>Между своими счетами</span>
+              </button>
+              <button class="shortcut">
+                <span class="shortcut-icon"></span>
+                <span>Сканировать QR</span>
+              </button>
+              <button class="shortcut">
+                <span class="shortcut-icon"></span>
+                <span>Запросить деньги</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="card card-list">
+            <div class="card-header">
+              <span class="card-title">Последние операции</span>
+              <button class="link-btn" type="button">Все операции</button>
+            </div>
+            <ul class="tx-list">
+              <li class="tx-row">
+                <div class="tx-main">
+                  <span class="tx-title">Кофейня «Эспрессо»</span>
+                  <span class="tx-sub">Вчера • Кафе и рестораны</span>
+                </div>
+                <div class="tx-amount minus">− 420 ₽</div>
+              </li>
+              <li class="tx-row">
+                <div class="tx-main">
+                  <span class="tx-title">Перевод от Павла</span>
+                  <span class="tx-sub">24 ноября • Перевод</span>
+                </div>
+                <div class="tx-amount plus">+ 2 000 ₽</div>
+              </li>
+              <li class="tx-row">
+                <div class="tx-main">
+                  <span class="tx-title">Подписка Spotify</span>
+                  <span class="tx-sub">23 ноября • Подписки</span>
+                </div>
+                <div class="tx-amount minus">− 299 ₽</div>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- Платежи -->
+      <section class="panel panel-payments" data-panel="payments">
+        <div class="section-header">
+          <h2>Платежи и переводы</h2>
+          <button class="chip chip-outline" type="button">Шаблоны</button>
+        </div>
+
+        <div class="grid grid-2">
+          <article class="card">
+            <h3 class="card-title">Избранное</h3>
+            <div class="favorite-row">
+              <button class="favorite-pill">Пополнить без комиссии</button>
+              <button class="favorite-pill">Black → Накопительный</button>
+              <button class="favorite-pill">Перевод маме</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3 class="card-title">Перевод по телефону</h3>
+            <div class="field">
+              <label>Номер или имя</label>
+              <input type="text" placeholder="+7 900 000-00-00" />
+            </div>
+            <button class="primary-btn" type="button">Найти получателя</button>
+          </article>
+
+          <article class="card">
+            <h3 class="card-title">Переводы</h3>
+            <div class="shortcut-grid">
+              <button class="shortcut">
+                <span class="shortcut-icon"></span>
+                <span>Между своими счетами</span>
+              </button>
+              <button class="shortcut">
+                <span class="shortcut-icon"></span>
+                <span>По номеру карты</span>
+              </button>
+              <button class="shortcut">
+                <span class="shortcut-icon"></span>
+                <span>В другую страну</span>
+              </button>
+              <button class="shortcut">
+                <span class="shortcut-icon"></span>
+                <span>По реквизитам</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3 class="card-title">Платежи</h3>
+            <div class="shortcut-grid">
+              <button class="shortcut">
+                <span class="shortcut-icon"></span>
+                <span>Мобильная связь</span>
+              </button>
+              <button class="shortcut">
+                <span class="shortcut-icon"></span>
+                <span>ЖКХ</span>
+              </button>
+              <button class="shortcut">
+                <span class="shortcut-icon"></span>
+                <span>Госуслуги</span>
+              </button>
+              <button class="shortcut">
+                <span class="shortcut-icon"></span>
+                <span>Интернет и ТВ</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Карты и счета -->
+      <section class="panel panel-cards" data-panel="cards">
+        <div class="section-header">
+          <h2>Карты и счета</h2>
+          <button class="chip" type="button">Добавить продукт</button>
+        </div>
+
+        <div class="grid grid-2">
+          <article class="card card-balance">
+            <div class="card-header">
+              <span class="card-title">Дебетовая карта Black</span>
+              <span class="tag tag-green">Основная</span>
+            </div>
+            <div class="card-amount">0,64 ₽</div>
+            <div class="card-sub">Реквизиты, выписка, лимиты</div>
+            <div class="virtual-card-mini"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <span class="card-title">Счёт в долларах</span>
+            </div>
+            <div class="card-amount">0 $</div>
+            <div class="card-sub">Курс: 84,15 ₽</div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <span class="card-title">Накопительный счёт</span>
+            </div>
+            <div class="card-amount">0 ₽</div>
+            <div class="card-sub">Ставка до 12% годовых</div>
+          </article>
+
+          <article class="card">
+            <h3 class="card-title">Действия с картой</h3>
+            <div class="shortcut-grid">
+              <button class="shortcut">
+                <span class="shortcut-icon"></span>
+                <span>Переиздать карту</span>
+              </button>
+              <button class="shortcut">
+                <span class="shortcut-icon"></span>
+                <span>Изменить PIN-код</span>
+              </button>
+              <button class="shortcut">
+                <span class="shortcut-icon"></span>
+                <span>Выпустить виртуальную</span>
+              </button>
+              <button class="shortcut">
+                <span class="shortcut-icon"></span>
+                <span>Заблокировать карту</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Еще -->
+      <section class="panel panel-more" data-panel="more">
+        <div class="section-header">
+          <h2>Еще</h2>
+        </div>
+
+        <div class="grid grid-1">
+          <article class="card card-list">
+            <ul class="settings-list">
+              <li class="settings-row">
+                <div>
+                  <div class="settings-title">Банкоматы и точки пополнения</div>
+                  <div class="settings-sub">Где снять и положить деньги</div>
+                </div>
+                <span class="chevron"></span>
+              </li>
+              <li class="settings-row">
+                <div>
+                  <div class="settings-title">Безопасность</div>
+                  <div class="settings-sub">Пароли, вход по биометрии, лимиты</div>
+                </div>
+                <span class="chevron"></span>
+              </li>
+              <li class="settings-row">
+                <div>
+                  <div class="settings-title">Настройки приложения</div>
+                  <div class="settings-sub">Тема, язык, уведомления</div>
+                </div>
+                <span class="chevron"></span>
+              </li>
+              <li class="settings-row">
+                <div>
+                  <div class="settings-title">Справки и документы</div>
+                  <div class="settings-sub">Остаток на счёте, движение средств</div>
+                </div>
+                <span class="chevron"></span>
+              </li>
+              <li class="settings-row">
+                <div>
+                  <div class="settings-title">Поддержка</div>
+                  <div class="settings-sub">Чат с банком 24/7</div>
+                </div>
+                <span class="chevron"></span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Нижняя навигация — всегда на виду -->
+    <nav class="bottom-nav">
+      <button class="bottom-item is-active" data-tab="home">
+        <span class="bottom-icon bottom-icon-home"></span>
+        <span>Главная</span>
+      </button>
+      <button class="bottom-item" data-tab="payments">
+        <span class="bottom-icon bottom-icon-payments"></span>
+        <span>Платежи</span>
+      </button>
+      <button class="bottom-item" data-tab="cards">
+        <span class="bottom-icon bottom-icon-cards"></span>
+        <span>Карты</span>
+      </button>
+      <button class="bottom-item" data-tab="more">
+        <span class="bottom-icon bottom-icon-more"></span>
+        <span>Еще</span>
+      </button>
+    </nav>
+  </div>
+</div>
+
+<!-- JS -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const tabs = document.querySelectorAll("[data-tab]");
+  const panels = document.querySelectorAll("[data-panel]");
+  const content = document.querySelector(".content");
+
+  function activateTab(tabName) {
+    panels.forEach(panel => {
+      panel.classList.toggle("panel-active", panel.dataset.panel === tabName);
+    });
+
+    tabs.forEach(tab => {
+      tab.classList.toggle("is-active", tab.dataset.tab === tabName);
+    });
+
+    if (content) {
+      content.classList.remove("tab-change");
+      // перезапускаем анимацию
+      void content.offsetWidth;
+      content.classList.add("tab-change");
+    }
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+      const tabName = tab.dataset.tab;
+      if (!tabName) return;
+      activateTab(tabName);
+    });
+  });
+
+  // скрытие / показ баланса
+  const toggleBalanceBtn = document.querySelector("[data-action='toggle-balance']");
+  const mainBalance = document.querySelector("[data-role='main-balance']");
+  const totalBalance = document.querySelector("[data-role='total-balance']");
+  let balanceHidden = false;
+
+  if (toggleBalanceBtn && mainBalance && totalBalance) {
+    toggleBalanceBtn.addEventListener("click", () => {
+      balanceHidden = !balanceHidden;
+      if (balanceHidden) {
+        mainBalance.dataset.realValue = mainBalance.textContent;
+        totalBalance.dataset.realValue = totalBalance.textContent;
+        mainBalance.textContent = "••••• ₽";
+        totalBalance.textContent = "••••• ₽";
+        toggleBalanceBtn.classList.add("eye-closed");
+      } else {
+        if (mainBalance.dataset.realValue) {
+          mainBalance.textContent = mainBalance.dataset.realValue;
+        }
+        if (totalBalance.dataset.realValue) {
+          totalBalance.textContent = totalBalance.dataset.realValue;
+        }
+        toggleBalanceBtn.classList.remove("eye-closed");
+      }
+    });
+  }
+
+  // переключение периода статистики (месяц/год)
+  const periodButtons = document.querySelectorAll("[data-action='change-period']");
+  const analyticsTitle = document.querySelector("[data-role='analytics-title']");
+  const analyticsSub = document.querySelector("[data-role='analytics-sub']");
+
+  periodButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const period = btn.dataset.period;
+      periodButtons.forEach(b => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+
+      if (period === "year") {
+        analyticsTitle.textContent = "Статистика за 2025 год";
+        analyticsSub.textContent = "Траты 512 340 ₽";
+      } else {
+        analyticsTitle.textContent = "Статистика за ноябрь";
+        analyticsSub.textContent = "Траты 44 618 ₽";
+      }
+    });
+  });
+});
+</script>
+
+</body>
+</html>
